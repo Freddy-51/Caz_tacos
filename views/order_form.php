@@ -9,7 +9,7 @@
                 <input type="text" class="form-control" name="name" id="name" required>
             </div>
             <div class="col-2">
-                <label for="number" class="form-label">Tacos</label>
+                <label for="number" class="form-label">Tacoos</label>
                 <input type="number" class="form-control" name="number" id="number" required>
             </div>   
         </div>

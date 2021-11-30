@@ -15,7 +15,6 @@
 					<thead>
 						<tr>
 						<th scope="col">Nombre</th>
-						<th scope="col">Producto</th>
 						<th scope="col">Cantidad</th>
 						<th scope="col">Notas</th>
 						<th scope="col">Consome</th>
