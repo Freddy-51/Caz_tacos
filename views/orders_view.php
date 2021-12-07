@@ -65,7 +65,7 @@
 					</tbody>
 				</table>
 			</div>
-			<div class="col col-lg-6">
+			<div class="col col-lg-4">
 				<table class="table table-bordered table-condensed table-striped">
 					<thead>
 						<tr>

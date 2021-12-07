@@ -23,9 +23,6 @@
 								<a href="<?php echo site_url('update_product/'.$order_item['id']); ?>" class="btn btn-primary">
 									Modificar
 								</a>
-								<a href="<?php echo site_url('delete_product/'.$order_item['id']); ?>" class="btn btn-danger">
-									Eliminar
-								</a>
 							</td>
                             </tr>
                             <?php endforeach ?> 
@@ -49,9 +46,6 @@
                 <br>
                 <button type="submit" class="btn btn-success" name="submit">Guardar</button>
             </div>
-        </div>
-        <div class="col col-lg-8">
-            <a class="btn btn-primary" href="<?php echo site_url('delete_all_products'); ?>">Borrar todo</a>
         </div>
     </div>
 <?= form_close() ?>
