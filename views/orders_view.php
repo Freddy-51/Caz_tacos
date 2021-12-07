@@ -27,13 +27,7 @@
 					</thead>
 					<tbody>
 						<?php 
-						$numTacos = 0;
 						$numConsomes = 0;
-						$numQuesadillas = 0;
-						$numVolcanes= 0;
-						$precioTaco = 13;
-						$precioQuesadilla = 15;
-						$precioVolcan = 14;
 						$precioConsome = 6;
 						$i = 1;
 						foreach ($order as $order_item): ?>
