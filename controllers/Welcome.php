@@ -14,20 +14,44 @@ class Welcome extends CI_Controller {
 
 	public function index()
 	{
-
-
+		$data['order'] = $this->orders_model->get_products();
+		
 		$this->load->view('templates/header');
-		$this->load->view('order_form');
+		$this->load->view('order_form', $data );
 		$this->load->view('templates/footer');
 	}
 
 	public function tacos()
 	{
 		$data['order'] = $this->orders_model->get_orders();
+		$data['prod'] = $this->orders_model->get_products();
 
 		$this->load->view('templates/header');
 		$this->load->view('orders_view', $data);
 		$this->load->view('templates/footer');
+	}
+
+	public function product()
+	{
+		$data['order'] = $this->orders_model->get_products();
+
+		$this->load->view('templates/header');
+		$this->load->view('product_form',$data);
+		$this->load->view('templates/footer');
+	}
+
+	public function add_product()
+	{
+		$this->form_validation->set_rules('name', 'name', 'required');
+
+		if($this->form_validation->run() === FALSE){
+			echo "salio algo mal";
+		}
+		else
+		{
+			$this->orders_model->save_product();
+			redirect();
+		}
 	}
 
 	public function create()
@@ -47,10 +71,20 @@ class Welcome extends CI_Controller {
         
 	}
 
-	public function update($id){
+	public function update($id)
+	{
 		$data['order']= $this->orders_model->update_order($id);
+		$data['prod'] = $this->orders_model->get_products();
+
 		$this->load->view('templates/header');
 		$this->load->view('edit_order', $data);
+		$this->load->view('templates/footer');
+	}
+
+	public function updateProd($id){
+		$data['order']= $this->orders_model->update_product($id);
+		$this->load->view('templates/header');
+		$this->load->view('edit_products', $data);
 		$this->load->view('templates/footer');
 	}
 
@@ -61,6 +95,11 @@ class Welcome extends CI_Controller {
 			redirect('welcome/tacos');
 	}
 
+	public function save_product($id)
+	{
+		$this->orders_model->save_update_product($id);
+		redirect('welcome/product');
+	}
 
 	public function delete_order($id)
 	{
@@ -69,10 +108,23 @@ class Welcome extends CI_Controller {
         redirect('welcome/tacos');
 	}
 
+	public function delete_product($id)
+	{
+		$this->orders_model->delete_product($id);
+		$data['prod'] = $this->orders_model->get_products();
+		redirect('welcome/product');
+	}
+
 	public function delete_all()
 	{
 		$this->orders_model->delete_all();
         redirect('welcome/tacos');
+	}
+
+	public function delete_all_products()
+	{
+		$this->orders_model->delete_all_products();
+        redirect('welcome/product');
 	}
 }
 

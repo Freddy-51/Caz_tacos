@@ -11,6 +11,8 @@
 <body>
     <nav class="navbar navbar-light bg-light">
         <div class="container-fluid">
-                <span class="navbar-brand mb-0 h1">Solicitud de tacos</span>
+                <a href="<?php echo base_url(); ?>" class="navbar-brand mb-0 h1">Solicitud de tacos</span>
+                <a href="<?php echo base_url('index.php/welcome/tacos'); ?>" class="navbar-brand mb-0 h2">Ordenes</a>
+                <a href="<?php echo site_url('welcome/product'); ?>" class="navbar-brand mb-0 h1">Productos</a>
         </div>
     </nav>

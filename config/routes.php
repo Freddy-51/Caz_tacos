@@ -50,11 +50,17 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 |		my-controller/my-method	-> my_controller/my_method
 */
 $route['default_controller'] = 'welcome';
+$route['index.php'] = 'welcome/';
 $route['save'] = 'welcome/create';
 $route['delete_all'] = 'welcome/delete_all';
+$route['delete_all_products'] = 'welcome/delete_all_products';
 $route['update_order/(:num)'] = 'welcome/update/$1';
+$route['update_product/(:num)'] = 'welcome/updateProd/$1';
 $route['save_update/(:num)'] = 'welcome/save_update/$1';
+$route['save_product/(:num)'] = 'welcome/save_product/$1';
 $route['delete_order/(:num)'] = 'welcome/delete_order/$1';
+$route['delete_product/(:num)'] = 'welcome/delete_product/$1';
 $route['admin'] = 'welcome/tacos';
+$route['product'] = 'welcome/add_product';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;

@@ -11,7 +11,13 @@
                 <input type="text" class="form-control" name="name" id="name" value="<?php echo $order_item['name']; ?>" required> 
             </div>
             <div class="col-2">
-                <label for="number" class="form-label">Tacos</label>
+                <label for="number" class="form-label">Producto</label>
+                <select name="product" class="form-selectec" id="product" required>
+                    <option disabled value="" selected></option>
+                    <?php foreach($prod as $product_item): ?>
+                        <option value="<?php echo $product_item['name']; ?>"><?php echo $product_item['name']; ?></option>   
+                    <?php endforeach ?>
+                </select>
                 <input type="number" class="form-control" name="number" id="number" value="<?php echo $order_item['number']; ?>" required>
             </div>   
         </div>

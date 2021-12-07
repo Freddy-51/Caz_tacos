@@ -1,42 +1,35 @@
 <?php 
 
-
-
 class Orders_model extends CI_Model {
 
     public function __construct()
-
     {
-
-            $this->load->database();
-
+        $this->load->database();
     }
 
-
-
     public function get_orders()
-
     {
-
         $query = $this->db->get('tacos');
 
         return $query->result_array();
-
     }
 
-
-
-    public function save_order()
-
+    public function get_products()
     {
+        $query = $this->db->get('products');
 
+        return $query->result_array();
+    }
+    
+    public function save_order()
+    {
         $this->load->helper('url');
-
-
 
         $data = array(
 
                 'name' => $this->input->post('name'),
+
+                'product' => $this->input->post('product'),
 
                 'number' => $this->input->post('number'),
 
@@ -46,39 +39,56 @@ class Orders_model extends CI_Model {
 
                 'paid_out' => $this->input->post('paid'),
 
+                'fecha_registro' => strval(date('d-m-Y H.i.s a', time())),
+
         );
-
-
-
         return $this->db->insert('tacos', $data);
-
     }
 
+    public function save_product()
+    {
+        $this->load->helper('url');
 
+        $data = array(
+
+                'name' => $this->input->post('name'),
+
+                'number' => $this->input->post('number'),
+
+                'descripcion' => $this->input->post('description'),
+
+        );
+        return $this->db->insert('products', $data);
+    }
 
     public function update_order($id)
-
+    
     {
-
+    
         $query = $this->db->get_where('tacos', array('id' => $id));
 
         return $query->result_array();
-
+    
     }
 
+    public function update_product($id)
+    {
+        $query = $this->db->get_where('products', array('id' => $id));
 
+        return $query->result_array();
+    }
 
     public function save_update($id)
-
+    
     {
-
+    
         $this->load->helper('url');
-
-
-
+        
         $data = array(
 
                 'name' => $this->input->post('name'),
+
+                'product' => $this->input->post('product'),
 
                 'number' => $this->input->post('number'),
 
@@ -88,29 +98,49 @@ class Orders_model extends CI_Model {
 
                 'paid_out' => $this->input->post('paid'),
 
+                'fecha_registro' => strval(date('d-m-Y H.i.s a', time())),
+
         );
 
-
-
         return $this->db->update('tacos', $data, array('id' => $id));
+    } 
 
+    public function save_update_product($id)
+    {
+        $this->load->helper('url');
 
+        $data = array(
 
+                'name' => $this->input->post('name'),
+
+                'number' => $this->input->post('number'),
+
+                'descripcion' => $this->input->post('description'),
+
+        );
+        return $this->db->update('products', $data, array('id' => $id));
     }
 
-    
+
 
     public function delete_order($id)
-
     {
-
        return $this->db->delete('tacos', array('id' => $id));
-
     }
 
-  public function delete_all()
+    public function delete_product($id)
+    {
+        return $this->db->delete('products', array('id' => $id));
+    }
+
+    public function delete_all()
     {
         return $this->db->truncate('tacos');
     }
 
+    public function delete_all_products()
+    {
+        return $this->db->truncate('products');
+    }
+    
 }
