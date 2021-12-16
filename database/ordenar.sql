@@ -39,11 +39,6 @@ CREATE TABLE `products` (
 -- Volcado de datos para la tabla `products`
 --
 
-INSERT INTO `products` (`id`, `name`, `number`, `descripcion`, `visible`) VALUES
-(8, 'Quesadillas', 16, 'Tiene mucho queso', 'si'),
-(9, 'Tacos', 13, 'Unos tacos bien ricos', 'si'),
-(10, 'Volcan', 14, 'Explosivo', 'no');
-
 -- --------------------------------------------------------
 
 --
@@ -64,10 +59,6 @@ CREATE TABLE `tacos` (
 --
 -- Volcado de datos para la tabla `tacos`
 --
-
-INSERT INTO `tacos` (`id`, `name`, `product`, `number`, `description`, `consome`, `paid_out`, `fecha_registro`) VALUES
-(1, 'Leonardo', 'Quesadillas', 3, 'Con mucho queso', 'si', 'no', '14-12-2021 11:09:27 am');
-
 --
 -- Índices para tablas volcadas
 --
