@@ -16,14 +16,18 @@
                     <tbody>
                         <?php foreach($order as $order_item) : ?>
                             <tr>
-                                <td><?php echo $order_item['name']; ?></td>
-                                <td><?php echo '$'.$order_item['number']; ?></td>
-                                <td><?php echo $order_item['descripcion']; ?></td>
-                                <td class="noPrint">
-								<a href="<?php echo site_url('update_product/'.$order_item['id']); ?>" class="btn btn-primary">
-									Modificar
-								</a>
-							</td>
+                                <?php if($order_item['visible'] === 'si') {?>
+                                    <td><?php echo $order_item['name']; ?></td>
+                                    <td><?php echo '$'.$order_item['number']; ?></td>
+                                    <td><?php echo $order_item['descripcion']; ?></td>
+                                    <td class="noPrint"><a href="<?php echo site_url('update_product/'.$order_item['id']); ?>" class="btn btn-primary">Modificar</a>
+                                    <td class="noPrint"><a href="<?php echo site_url('update_visible/'.$order_item['id']); ?>" class="btn btn-danger">Deshabilitar</a>
+                                <?php } else {?></td>
+                                    <td><?php echo $order_item['name']; ?></td>
+                                    <td>NO DISPONIBLE</td>
+                                    <td>NO DISPONIBLE</td>
+                                    <td class="noPrint"><a href="<?php echo site_url('update_product/'.$order_item['id']); ?>" class="btn btn-primary">Habilitar </a>
+                                <?php } ?>
                             </tr>
                             <?php endforeach ?> 
                     </tbody>

@@ -38,8 +38,9 @@
 							<td><?php echo $order_item['description']; ?></td>
 							<td><?php echo $order_item['consome']; ?></td>
 							<td class="noPrint"><?php 
+							$total = 0;
 									foreach ($prod as $product_item):
-										if($order_item['product'] === $product_item['name'])
+										if(strtolower($order_item['product']) === strtolower($product_item['name']))
 										{
 											$total = $order_item['number'] * $product_item['number'];
 										}	
@@ -77,24 +78,24 @@
 					</thead>
 					<tbody>
 						<?php 
-						foreach ($prod as $product_item): ?>
+						foreach ($prod as $product_item): if ($product_item['visible'] === 'si') {?>
 						<tr>
 							<td><?php echo $product_item['name']; ?></td>
 							<td class="text-right"><?php $numItem = 0; 
 							foreach ($order as $order_item): 
 								if($product_item['name'] === $order_item['product']) 
-								{$numItem += $order_item['number'];} 
+									{$numItem += $order_item['number'];} 
 							endforeach; 
 							echo $numItem; ?></td>
-							<td class="text-right"><?php echo '$'.$product_item['number'] ?></td>
-							<td class="text-right"> <?php echo number_format($numItem * $product_item['number']) ?></td>
+							<td class="text-right"><?php echo '$'.$product_item['number']; ?></td>
+							<td class="text-right"><?php echo number_format($numItem * $product_item['number']); ?></td>
 						</tr>
-						<?php endforeach ?>
+						<?php } endforeach ?>
 						<tr>
 							<td>Consomes</td>
-							<td class="text-right"><?php echo $numConsomes ?></td>
-							<td class="text-right"><?php echo '$'.$precioConsome ?></td>
-							<td class="text-right"> <?php echo number_format($numConsomes *  $precioConsome) ?></td>
+							<td class="text-right"><?php echo $numConsomes; ?></td>
+							<td class="text-right"><?php echo '$'.$precioConsome; ?></td>
+							<td class="text-right"> <?php echo number_format($numConsomes *  $precioConsome); ?></td>
 						</tr>
 					</tbody>
 					<tfoot>

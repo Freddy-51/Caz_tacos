@@ -10,9 +10,9 @@
 </head>
 <body>
     <footer>
-        <div class="col-1 container-fluid justify-center">
+        <br>
+        <div class="col-1 container-fluid">
             <span class="navbar-brand mb-0 h1">&reg; Cruz Azul <em>&copy; 2021</em></span>
-            
         </div>
     </footer>
     

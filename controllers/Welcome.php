@@ -81,11 +81,18 @@ class Welcome extends CI_Controller {
 		$this->load->view('templates/footer');
 	}
 
-	public function updateProd($id){
+	public function updateProd($id)
+	{
 		$data['order']= $this->orders_model->update_product($id);
 		$this->load->view('templates/header');
 		$this->load->view('edit_products', $data);
 		$this->load->view('templates/footer');
+	}
+
+	public function updateVisible($id) 
+	{
+		$this->orders_model->save_update_visible($id);
+		redirect();
 	}
 
 	public function save_update($id)
@@ -107,24 +114,25 @@ class Welcome extends CI_Controller {
 		$data['order'] = $this->orders_model->get_orders();
         redirect('welcome/tacos');
 	}
-
+/*
 	public function delete_product($id)
 	{
 		$this->orders_model->delete_product($id);
 		$data['prod'] = $this->orders_model->get_products();
 		redirect('welcome/product');
 	}
-
+*/
 	public function delete_all()
 	{
 		$this->orders_model->delete_all();
         redirect('welcome/tacos');
 	}
-
+/*
 	public function delete_all_products()
 	{
 		$this->orders_model->delete_all_products();
         redirect('welcome/product');
 	}
-}
+*/
 
+}

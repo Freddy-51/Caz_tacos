@@ -30,15 +30,23 @@
         <div class="row justify-content-center">
             <div class="col-4">
                 <label for="consome" class="form-label">Consome</label>
-                <input type="text" class="form-control" name="consome" id="consome" value="<?php echo $order_item['consome']; ?>" required>
+                <select name="consome" class="form-select" id="consome" required>
+                    <option disabled value="" selected></option>
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                </select>
             </div>
             <div class="col-4">
                 <label for="paid" class="form-label">Pagado</label>
-                <input type="text" class="form-control" name="paid" id="paid" value="<?php echo $order_item['paid_out']; ?>" required>
+                <select name="paid" class="form-select" id="paid" required>
+                    <option disabled value="" selected></option>
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                </select>
             </div>
         </div>
         <div class="row justify-content-center">
-            <div class="col-2">
+            <div class="col-1">
                 <br>
                 <button type="submit" class="btn btn-success" name="submit">Guardar</button>
             </div>

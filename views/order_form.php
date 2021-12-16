@@ -12,9 +12,10 @@
                 <label for="name" class="form-label">Producto </label>
                 <select name="product" class="form-selectec" id="product" required>
                     <option disabled value="" selected></option>
-                    <?php foreach($order as $product): ?>
-                        <option value="<?php echo $product['name']; ?>"><?php echo $product['name']; ?></option>   
-                    <?php endforeach ?>
+                    <?php foreach($order as $product): 
+                        if ($product['visible'] === 'si') {?>
+                            <option value="<?php echo $product['name']; ?>"><?php echo $product['name']; ?></option> 
+                    <?php } endforeach ?>
                 </select>
                 <input type="number" class="form-control" name="number" id="number" required>
             </div>   

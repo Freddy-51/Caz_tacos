@@ -39,7 +39,7 @@ class Orders_model extends CI_Model {
 
                 'paid_out' => $this->input->post('paid'),
 
-                'fecha_registro' => strval(date('d-m-Y H.i.s a', time())),
+                'fecha_registro' => strval(date('d-m-Y h:i:s a', time())),
 
         );
         return $this->db->insert('tacos', $data);
@@ -57,6 +57,8 @@ class Orders_model extends CI_Model {
 
                 'descripcion' => $this->input->post('description'),
 
+                'visible' => 'si',
+
         );
         return $this->db->insert('products', $data);
     }
@@ -72,6 +74,13 @@ class Orders_model extends CI_Model {
     }
 
     public function update_product($id)
+    {
+        $query = $this->db->get_where('products', array('id' => $id));
+
+        return $query->result_array();
+    }
+
+    public function update_visible($id)
     {
         $query = $this->db->get_where('products', array('id' => $id));
 
@@ -98,7 +107,7 @@ class Orders_model extends CI_Model {
 
                 'paid_out' => $this->input->post('paid'),
 
-                'fecha_registro' => strval(date('d-m-Y H.i.s a', time())),
+                'fecha_registro' => strval(date('d-m-Y h:i:s a', time())),
 
         );
 
@@ -117,30 +126,39 @@ class Orders_model extends CI_Model {
 
                 'descripcion' => $this->input->post('description'),
 
+                'visible' => 'si',
+
         );
         return $this->db->update('products', $data, array('id' => $id));
     }
 
-
+    public function save_update_visible($id)
+    {
+        $visible = 'no';
+        $data = array(
+            'visible' => $visible,
+        );
+        return $this->db->update('products', $data, array('id' => $id));
+    }
 
     public function delete_order($id)
     {
        return $this->db->delete('tacos', array('id' => $id));
     }
-
+/*
     public function delete_product($id)
     {
         return $this->db->delete('products', array('id' => $id));
     }
-
+*/
     public function delete_all()
     {
         return $this->db->truncate('tacos');
     }
-
+/*
     public function delete_all_products()
     {
         return $this->db->truncate('products');
     }
-    
+*/  
 }
