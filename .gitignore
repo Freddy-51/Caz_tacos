@@ -48,3 +48,6 @@ Thumbs.db
 *.mov
 *.wmv
 
+application/logs/
+application/session/
+application/config/database.php
