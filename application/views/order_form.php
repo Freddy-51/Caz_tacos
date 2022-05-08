@@ -12,7 +12,7 @@
         <div class="row">
             <div class="col-10">
                 <label for="name" class="form-label">Producto </label>
-                <select name="product" class="form-control" id="product" required>
+                <select name="product" class="form-select" id="product" required>
                     <option disabled value="" selected></option>
                     <?php foreach($order as $product): 
                         if ($product['visible'] === 'si') {?>
