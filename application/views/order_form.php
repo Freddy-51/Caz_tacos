@@ -6,7 +6,7 @@
         <div class="row justify-content-center">
             <div class="col-12">
                 <label for="name" class="form-label">Nombre</label>
-                <input type="text" class="form-control" name="name" id="name" required>
+                <input type="text" class="form-control" name="name" id="name" required autocomplete="off">
             </div>
         </div>
         <div class="row">
