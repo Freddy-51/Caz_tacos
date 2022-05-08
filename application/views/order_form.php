@@ -4,30 +4,35 @@
 <?php echo form_open('save') ?>
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-6">
+            <div class="col-12">
                 <label for="name" class="form-label">Nombre</label>
                 <input type="text" class="form-control" name="name" id="name" required>
             </div>
-            <div class="col-2">
+        </div>
+        <div class="row">
+            <div class="col-10">
                 <label for="name" class="form-label">Producto </label>
-                <select name="product" class="form-selectec" id="product" required>
+                <select name="product" class="form-control" id="product" required>
                     <option disabled value="" selected></option>
                     <?php foreach($order as $product): 
                         if ($product['visible'] === 'si') {?>
                             <option value="<?php echo $product['name']; ?>"><?php echo $product['name']; ?></option> 
                     <?php } endforeach ?>
                 </select>
+            </div>
+            <div class="col-2">
+                <label for="cantidad" class="form-label">Cantidad</label>
                 <input type="number" class="form-control" name="number" id="number" required>
             </div>   
         </div>
         <div class="row justify-content-center">
-            <div class="col-8">
+            <div class="col-12">
                 <label for="description" class="form-label">Notas</label>
                 <input type="text" class="form-control" name="description" id="description" required>
             </div>
         </div>
         <div class="row justify-content-center">
-            <div class="col-4">
+            <div class="col-6">
                 <label for="consome" class="form-label">Consome</label>
                 <select name="consome" class="form-select" id="consome" required>
                     <option disabled value="" selected></option>
@@ -35,7 +40,7 @@
                     <option value="no">No</option>
                 </select>
             </div>
-            <div class="col-4">
+            <div class="col-6">
                 <label for="paid" class="form-label">Pagado</label>
                 <select name="paid" class="form-select" id="paid" required>
                     <option disabled value="" selected></option>
