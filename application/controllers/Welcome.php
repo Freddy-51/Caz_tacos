@@ -24,8 +24,10 @@ class Welcome extends CI_Controller {
 	public function tacos()
 	{
 		$data['order'] = $this->orders_model->get_orders();
-		$data['prod'] = $this->orders_model->get_products();
-
+		$prod = $this->orders_model->get_products();
+		foreach ($prod as $p) {
+			$data['prod'][$p['id']] = $p;
+		}
 		$this->load->view('templates/header');
 		$this->load->view('orders_view', $data);
 		$this->load->view('templates/footer');

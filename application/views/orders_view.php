@@ -85,7 +85,7 @@
 						foreach ($order as $order_item): 
 							if($product_item['name'] === $order_item['product']){
 								$numItem += $order_item['number'];
-							} 
+								} 
 						endforeach; 
 						echo $numItem; ?></td>
 						<td class="text-right"><?php echo '$'.$product_item['number']; ?></td>
