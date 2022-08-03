@@ -24,6 +24,7 @@ class Welcome extends CI_Controller {
 	public function tacos()
 	{
 		$data['order'] = $this->orders_model->get_orders();
+		$data['titulo'] = "Orden de Tacossss";
 		$prod = $this->orders_model->get_products();
 		foreach ($prod as $p) {
 			$data['prod'][$p['id']] = $p;
@@ -36,7 +37,6 @@ class Welcome extends CI_Controller {
 	public function product()
 	{
 		$data['order'] = $this->orders_model->get_products();
-
 		$this->load->view('templates/header');
 		$this->load->view('product_form',$data);
 		$this->load->view('templates/footer');
