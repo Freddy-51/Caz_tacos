@@ -12,7 +12,7 @@
 <div class="container">
 	<div class="row justify-content-center">
 		<div class="col col-lg-11">
-			<h1>Resumen de </h1>
+			<h1>Resumen de Pedido </h1>
 			<table class="table">
 				<thead>
 					<tr>
@@ -36,7 +36,7 @@
 					foreach ($order as $order_item): ?>
 						<tr id="tr_orders" class="tr_orders">
 							<td id="<?php echo 'llave_primaria-'.$order_item['id']?>" ><?php echo $order_item['id'];?></td>
-							<td class="name"><?php echo $i.".- ". $order_item['name']; ?></td>
+							<td class="name"><?php echo $order_item['name']; ?></td>
 							<td class="product"><?php echo $order_item['product']; ?></td>
 							<td class="number"><?php echo $order_item['number']; ?></td>
 							<td class="description"><?php echo $order_item['description']; ?></td>
