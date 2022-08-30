@@ -113,15 +113,10 @@ class Welcome extends CI_Controller {
 		redirect();
 	}
 
-	public function save_update($id)
-	{ 
-		/*echo "<pre>";
-		print_r ('manda');
-		echo "</pre>";*/
-        
-            $this->orders_model->save_update($id);
-			$data['order'] = $this->orders_model->get_orders();
-			redirect('welcome');
+	public function save_update($id){ 
+        $this->orders_model->save_update($id);
+		$data['order'] = $this->orders_model->get_orders();
+		redirect('welcome');
 	}
 
 	public function save_product($id)

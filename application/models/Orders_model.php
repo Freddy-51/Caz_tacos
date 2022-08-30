@@ -114,7 +114,7 @@ class Orders_model extends CI_Model {
 
                 'paid_out' => $this->input->post('paid_update'),
 
-                'fecha_registro' => strval(date('d-m-Y h:i:s a', time())),
+                'fecha_registro' => date('Y-m-d H:i:s', time()),
 
         );
 
