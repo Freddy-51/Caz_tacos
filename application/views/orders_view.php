@@ -106,19 +106,20 @@
 
           <div class="form-group">
             <label for="">Producto</label>
-            <input type="text" name="product_update" id="product_update" class="form-control">
+           <input type="text" name="product_update" id="product_update" class="form-control" required>
+            <optiondisa></option>
           </div>
 
 
           <div class="form-group">
             <label for="">Cantidad</label>
-            <input type="number" name="number_update" id="number_update" class="form-control">
+            <input type="number" name="number_update" id="number_update" class="form-control" required>
           </div>
 
 
           <div class="form-group">
             <label for="">Notas</label>
-            <input type="text" name="description_update" id="description_update" class="form-control">
+            <input type="text" name="description_update" id="description_update" class="form-control" required>
           </div>
 
 
@@ -135,7 +136,7 @@
 
           <div class="form-group">
             <label for="">Pagado</label>
-            <select name="paid_update" id="paid_update"class="form-control">
+            <select name="paid_update" id="paid_update"class="form-control" required>
             	<option disabled value="" selected> </option>
             	<option value="si">SI</option>
             	<option value="no">NO</option>
