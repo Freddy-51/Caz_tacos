@@ -8,6 +8,7 @@
 		text-align: right;	
 	}	
 </style>
+ 
 <div class="container">
 	<div class="row justify-content-center">
 		<div class="col col-lg-11">
@@ -15,6 +16,7 @@
 			<table class="table">
 				<thead>
 					<tr>
+						<th>id</th>
 						<th scope="col">Nombre</th>
 						<th scope="col">Producto</th>
 						<th scope="col">Cantidad</th>
@@ -26,18 +28,19 @@
 						<th scope="col" class="noPrint">Acciones</th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody class="tabla_body">
 					<?php 
 					$numConsomes = 0;
 					$precioConsome = 6;
 					$i = 1;
 					foreach ($order as $order_item): ?>
-						<tr>
-							<th scope="row"><?php echo $i.".- ". $order_item['name']; ?></th>
-							<td><?php echo $order_item['product']; ?></td>
-							<td><?php echo $order_item['number']; ?></td>
-							<td><?php echo $order_item['description']; ?></td>
-							<td><?php echo $order_item['consome']; ?></td>
+						<tr id="tr_orders" class="tr_orders">
+							<td id="<?php echo 'llave_primaria-'.$order_item['id']?>" ><?php echo $order_item['id'];?></td>
+							<td class="name"><?php echo $i.".- ". $order_item['name']; ?></td>
+							<td class="product"><?php echo $order_item['product']; ?></td>
+							<td class="number"><?php echo $order_item['number']; ?></td>
+							<td class="description"><?php echo $order_item['description']; ?></td>
+							<td class="consome"><?php echo $order_item['consome']; ?></td>
 							<td class="noPrint"><?php 
 							$total = 0;
 							foreach ($prod as $product_item):
@@ -48,12 +51,25 @@
 							endforeach;
 							echo $total + ($order_item['consome'] == 'si' ? 6 : 0);
 						?></td>
-						<td class="noPrint"><?php echo $order_item['paid_out']; ?></td>
+						<td class="noPrint paid"><?php echo $order_item['paid_out']; ?></td>
 						<td class="noPrint"><?php echo $order_item['fecha_registro']; ?></td>
 						<td class="noPrint">
-							<a href="<?php echo site_url('update_order/'.$order_item['id']); ?>" class="btn btn-primary">
-								Modificar
+<!-- 
+							<a href="<?php echo site_url('update_order/'.$order_item['id']); ?>" class="btn btn-warning">
+								Modificar  -->
+							<!-- <a href="#" class="btn btn-warning">
+								Modificar -->
+							<button type="button" class="btn btn-warning cambiarbtn" data-toggle="modal" data-target="#editar">
+								Cambiar Orden
+							</button> 
+								    <!-- Button trigger modal -->
+								<!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editar">
+								  Modificar
+								</button> -->
+
+							<!-- <button class="btn-warning cambiar">Modificar</button> -->
 							</a>
+								
 							<a href="<?php echo site_url('delete_order/'.$order_item['id']); ?>" class="btn btn-danger">
 								Eliminar
 							</a>
@@ -67,6 +83,76 @@
 			</tbody>
 		</table>
 	</div>
+
+<!-- Modal Editar-->
+<div class="modal fade" id="editar" tabindex="-1" aria-labelledby="editar" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editar">Edita orden</h5>
+        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- formulario -->
+
+        <form action="Welcome/save_update/1" method="POST">
+          <div class="form-group">
+          <input type="hidden" name="id" id="update_id">
+
+            <label for="">Nombre</label>
+            <input type="text" name="name_update" id="name_update" class="form-control">
+          </div>
+
+
+          <div class="form-group">
+            <label for="">Producto</label>
+            <input type="text" name="product_update" id="product_update" class="form-control">
+          </div>
+
+
+          <div class="form-group">
+            <label for="">Cantidad</label>
+            <input type="number" name="number_update" id="number_update" class="form-control">
+          </div>
+
+
+          <div class="form-group">
+            <label for="">Notas</label>
+            <input type="text" name="description_update" id="description_update" class="form-control">
+          </div>
+
+
+          <div class="form-group">
+            <label for="">Consome</label>
+            <select name="consome_update" id="consome_update" class="form-control">
+            	<option disabled value="" selected> </option>
+            	<option value="si">SI</option>
+            	<option value="no">NO</option>
+            </select>
+            <!-- <input type="text" name="consome" id="consome"> -->
+          </div>
+
+
+          <div class="form-group">
+            <label for="">Pagado</label>
+            <select name="paid_update" id="paid_update"class="form-control">
+            	<option disabled value="" selected> </option>
+            	<option value="si">SI</option>
+            	<option value="no">NO</option>
+        	</select>
+            <!-- <input type="text" name="paid" id="paid"> -->
+          </div>
+           <div class="modal-footer">
+        <button type="Close" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+        <button type="submit" class="btn btn-success">Guardar Orden</button>
+      </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<br>
+<br>
 	<div class="col col-lg-4">
 		<table class="table table-bordered table-condensed table-striped">
 			<thead>
@@ -127,3 +213,25 @@
 </div>
 </div>
 </div>
+
+<script>
+
+$('.cambiarbtn').on('click', function(){
+	$tr=$(this).closest('tr');
+	var datos=$tr.children("td").map(function(){
+		return $(this).text();
+
+	});
+
+	$('#update_id').val(datos[0]);
+	$('#name_update').val(datos[1]);
+	$('#product_update').val(datos[2]);
+	$('#number_update').val(datos[3])
+	$('#description_update').val(datos[4]);
+	$('#consome_update').val(datos[5]);
+	$('#paid_update').val(datos[6]);
+
+});
+
+
+</script>

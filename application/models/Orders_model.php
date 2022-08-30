@@ -102,17 +102,17 @@ class Orders_model extends CI_Model {
         
         $data = array(
 
-                'name' => $this->input->post('name'),
+                'name' => $this->input->post('name_update'),
 
-                'product' => $this->input->post('product'),
+                'product' => $this->input->post('product_update'),  
 
-                'number' => $this->input->post('number'),
+                'number' => $this->input->post('number_update'),
 
-                'description' => $this->input->post('description'),
+                'description' => $this->input->post('description_update'),
 
-                'consome' => $this->input->post('consome'),
+                'consome' => $this->input->post('consome_update'),
 
-                'paid_out' => $this->input->post('paid'),
+                'paid_out' => $this->input->post('paid_update'),
 
                 'fecha_registro' => strval(date('d-m-Y h:i:s a', time())),
 
