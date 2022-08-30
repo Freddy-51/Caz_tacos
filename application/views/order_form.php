@@ -1,7 +1,7 @@
 
 <br><br><br>
 <?php echo validation_errors(); ?>
-<?php echo form_open('save') ?>
+<?php echo form_open(('save') ,array("id"=> 'guardar_orden')); ?>
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-12">
@@ -13,8 +13,8 @@
             <div class="col-10">
                 <label for="name" class="form-label">Producto </label>
                 <select name="product" class="form-select" id="product" required>
-                    <option disabled value="" selected></option>
-                    <?php foreach($order as $product): 
+                    <option disabled value= "" selected></option>
+                    <?php foreach ($prod as $product): 
                         if ($product['visible'] === 'si') {?>
                             <option value="<?php echo $product['name']; ?>"><?php echo $product['name']; ?></option> 
                     <?php } endforeach ?>
@@ -52,9 +52,12 @@
         <div class="row justify-content-center">
             <div class="col-1">
                 <br>
-                <button type="submit" class="btn btn-success" name="submit">Guardar</button>
+                <button type="submit" class="btn btn-success" name="submit" id="pedir">Pedido</button>
             </div>
         </div>
     </div>
+
+
 <?= form_close() ?>
+
 <br>

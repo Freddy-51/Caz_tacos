@@ -10,21 +10,33 @@ class Welcome extends CI_Controller {
         $this->load->helper('url_helper');
 		$this->load->helper('form');
 		$this->load->library('form_validation');
+
     }
 
 	public function index()
 	{
-		$data['order'] = $this->orders_model->get_products();
-		
+		$data=[];
+		$data['order'] = $this->orders_model->get_orders();
+		$prod = $this->orders_model->get_products();
+		foreach ($prod as $p) {
+			$data['prod'][$p['id']] = $p;
+		}
+
+
+	
 		$this->load->view('templates/header');
-		$this->load->view('order_form', $data );
-		$this->load->view('templates/footer');
+		$this->load->view('order_form',$data);
+		$this->load->view('orders_view',$data);
+		$this->load->view('templates/footer',$data);
 	}
 
 	public function tacos()
 	{
 		$data['order'] = $this->orders_model->get_orders();
-		$data['titulo'] = "Orden de Tacossss";
+		// 	echo "<pre>";
+		// print_r ($data['order']);//
+		// echo "</pre>";
+		$data['titulo'] = "Resumen de pedido";
 		$prod = $this->orders_model->get_products();
 		foreach ($prod as $p) {
 			$data['prod'][$p['id']] = $p;
@@ -75,6 +87,10 @@ class Welcome extends CI_Controller {
 
 	public function update($id)
 	{
+	/*		echo "<pre>";
+		print_r ('entre');
+		echo "</pre>";
+*/
 		$data['order']= $this->orders_model->update_order($id);
 		$data['prod'] = $this->orders_model->get_products();
 
@@ -99,9 +115,13 @@ class Welcome extends CI_Controller {
 
 	public function save_update($id)
 	{ 
+		/*echo "<pre>";
+		print_r ('manda');
+		echo "</pre>";*/
+        
             $this->orders_model->save_update($id);
 			$data['order'] = $this->orders_model->get_orders();
-			redirect('welcome/tacos');
+			redirect('welcome');
 	}
 
 	public function save_product($id)
@@ -114,7 +134,7 @@ class Welcome extends CI_Controller {
 	{
 		$this->orders_model->delete_order($id);
 		$data['order'] = $this->orders_model->get_orders();
-        redirect('welcome/tacos');
+        redirect('welcome');
 	}
 /*
 	public function delete_product($id)
@@ -127,7 +147,7 @@ class Welcome extends CI_Controller {
 	public function delete_all()
 	{
 		$this->orders_model->delete_all();
-        redirect('welcome/tacos');
+        redirect('welcome');
 	}
 /*
 	public function delete_all_products()
