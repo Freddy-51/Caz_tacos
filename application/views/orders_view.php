@@ -12,7 +12,7 @@
 <div class="container">
 	<div class="row justify-content-center">
 		<div class="col col-lg-11">
-			<h1>Resumen de </h1>
+			<h1>Resumen de Pedido </h1>
 			<table class="table">
 				<thead>
 					<tr>
@@ -36,7 +36,7 @@
 					foreach ($order as $order_item): ?>
 						<tr id="tr_orders" class="tr_orders">
 							<td id="<?php echo 'llave_primaria-'.$order_item['id']?>" ><?php echo $order_item['id'];?></td>
-							<td class="name"><?php echo $i.".- ". $order_item['name']; ?></td>
+							<td class="name"><?php echo $order_item['name']; ?></td>
 							<td class="product"><?php echo $order_item['product']; ?></td>
 							<td class="number"><?php echo $order_item['number']; ?></td>
 							<td class="description"><?php echo $order_item['description']; ?></td>
@@ -54,8 +54,8 @@
 						<td class="noPrint paid"><?php echo $order_item['paid_out']; ?></td>
 						<td class="noPrint"><?php echo $order_item['fecha_registro']; ?></td>
 						<td class="noPrint">
-<!-- 
-							<a href="<?php echo site_url('update_order/'.$order_item['id']); ?>" class="btn btn-warning">
+
+							<!-- <a href="<?php echo site_url('update_order/'.$order_item['id']); ?>" class="btn btn-warning">
 								Modificar  -->
 							<!-- <a href="#" class="btn btn-warning">
 								Modificar -->
@@ -95,7 +95,7 @@
       <div class="modal-body">
         <!-- formulario -->
 
-        <form action="Welcome/save_update/1" method="POST">
+        <form action=" " id="formulario_editar" method="POST">
           <div class="form-group">
           <input type="hidden" name="id" id="update_id">
 
@@ -106,19 +106,20 @@
 
           <div class="form-group">
             <label for="">Producto</label>
-            <input type="text" name="product_update" id="product_update" class="form-control">
+           <input type="text" name="product_update" id="product_update" class="form-control" required>
+            <optiondisa></option>
           </div>
 
 
           <div class="form-group">
             <label for="">Cantidad</label>
-            <input type="number" name="number_update" id="number_update" class="form-control">
+            <input type="number" name="number_update" id="number_update" class="form-control" required>
           </div>
 
 
           <div class="form-group">
             <label for="">Notas</label>
-            <input type="text" name="description_update" id="description_update" class="form-control">
+            <input type="text" name="description_update" id="description_update" class="form-control" required>
           </div>
 
 
@@ -135,7 +136,7 @@
 
           <div class="form-group">
             <label for="">Pagado</label>
-            <select name="paid_update" id="paid_update"class="form-control">
+            <select name="paid_update" id="paid_update"class="form-control" required>
             	<option disabled value="" selected> </option>
             	<option value="si">SI</option>
             	<option value="no">NO</option>
@@ -217,6 +218,7 @@
 <script>
 
 $('.cambiarbtn').on('click', function(){
+
 	$tr=$(this).closest('tr');
 	var datos=$tr.children("td").map(function(){
 		return $(this).text();
@@ -230,6 +232,9 @@ $('.cambiarbtn').on('click', function(){
 	$('#description_update').val(datos[4]);
 	$('#consome_update').val(datos[5]);
 	$('#paid_update').val(datos[6]);
+
+	
+	$('#formulario_editar').attr("action",'Welcome/save_update/'+datos[0]);
 
 });
 
