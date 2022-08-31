@@ -100,14 +100,19 @@
           <input type="hidden" name="id" id="update_id">
 
             <label for="">Nombre</label>
-            <input type="text" name="name_update" id="name_update" class="form-control">
+            <input type="text" name="name_update" id="name_update" class="form-control" required required autocomplete="off">
           </div>
 
 
           <div class="form-group">
             <label for="">Producto</label>
-           <input type="text" name="product_update" id="product_update" class="form-control" required>
-            <optiondisa></option>
+           <select name="product_update" id="product_update" class="form-control" required>
+           	<option disabled value="" selected></option>
+           			 <?php foreach ($prod as $product): 
+                        if ($product['visible'] === 'si') {?>
+                            <option value="<?php echo $product['name']; ?>"><?php echo $product['name']; ?></option> 
+                    <?php } endforeach ?>
+           </select>
           </div>
 
 
