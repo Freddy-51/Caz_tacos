@@ -46,7 +46,7 @@ class Orders_model extends CI_Model {
 
                 'paid_out' => $this->input->post('paid'),
 
-                'fecha_registro' => strval(date('d-m-Y h:i:s a', time())),
+                'fecha_registro' => strval(date('Y-m-d H:i:s', time())),
 
         );
         return $this->db->insert('tacos', $data);
