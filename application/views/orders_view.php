@@ -212,7 +212,7 @@
 		</tfoot>
 	</table>
 	<div class="col col-lg-8">
-		<a class="btn btn-primary noPrint" href="<?php echo site_url('delete_all'); ?>">
+		<a class="btn btn-danger noPrint" href="<?php echo site_url('delete_all'); ?>">
 			Borrar todo
 		</a>
 	</div>

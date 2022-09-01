@@ -52,7 +52,7 @@
         <div class="row justify-content-center">
             <div class="col-1">
                 <br>
-                <button type="submit" class="btn btn-success" name="submit" id="pedir">Pedido</button>
+                <button type="submit" class="btn btn-primary" name="submit" id="pedir">Pedido</button>
             </div>
         </div>
     </div>
