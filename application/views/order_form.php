@@ -10,7 +10,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-10">
+            <div class="col-8">
                 <label for="name" class="form-label">Producto </label>
                 <select name="product" class="form-select" id="product" required>
                     <option disabled value= "" selected></option>
@@ -20,7 +20,7 @@
                     <?php } endforeach ?>
                 </select>
             </div>
-            <div class="col-2">
+            <div class="col-4">
                 <label for="cantidad" class="form-label">Cantidad</label>
                 <input type="number" class="form-control" name="number" id="number" required>
             </div>   
@@ -31,16 +31,9 @@
                 <input type="text" class="form-control" name="description" id="description" required>
             </div>
         </div>
-        <div class="row justify-content-center">
-            <div class="col-6">
-                <label for="consome" class="form-label">Consome</label>
-                <select name="consome" class="form-select" id="consome" required>
-                    <option disabled value="" selected></option>
-                    <option value="si">Si</option>
-                    <option value="no">No</option>
-                </select>
-            </div>
-            <div class="col-6">
+
+            <div class="row justify-content-center">
+                <div class="col-10">
                 <label for="paid" class="form-label">Pagado</label>
                 <select name="paid" class="form-select" id="paid" required>
                     <option disabled value="" selected></option>

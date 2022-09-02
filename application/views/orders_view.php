@@ -21,7 +21,6 @@
 						<th scope="col">Producto</th>
 						<th scope="col">Cantidad</th>
 						<th scope="col">Notas</th>
-						<th scope="col">Consome</th>
 						<th scope="col" class="noPrint">Total</th>
 						<th scope="col" class="noPrint">Pagado</th>
 						<th scope="col" class="noPrint">Fecha Registro</th>
@@ -31,8 +30,8 @@
 				<tbody class="tabla_body">
 					<?php 
 					$numConsomes = 0;
-					$precioConsome = 6;
-					$i = 1;
+					$precioConsome = 0;
+					$i = 0;
 					foreach ($order as $order_item): ?>
 						<tr id="tr_orders" class="tr_orders">
 							<td id="<?php echo 'llave_primaria-'.$order_item['id']?>" ><?php echo $order_item['id'];?></td>
@@ -40,7 +39,7 @@
 							<td class="product"><?php echo $order_item['product']; ?></td>
 							<td class="number"><?php echo $order_item['number']; ?></td>
 							<td class="description"><?php echo $order_item['description']; ?></td>
-							<td class="consome"><?php echo $order_item['consome']; ?></td>
+							
 							<td class="noPrint"><?php 
 							$total = 0;
 							foreach ($prod as $product_item):
@@ -76,10 +75,10 @@
 						</td>
 						<td></td>
 					</tr>
-					<?php 
+					<!-- <?php 
 					$numConsomes +=  $order_item['consome'] == 'si' ? 1 : 0;
 					$i++;
-				endforeach; ?>
+				endforeach; ?> -->
 			</tbody>
 		</table>
 	</div>
@@ -89,13 +88,13 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="editar">Edita orden</h5>
+        <h5 class="modal-title" id="editar">Editar orden</h5>
         <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
         <!-- formulario -->
 
-        <form action=" " id="formulario_editar" method="POST">
+        <form action=" " id="formulario_precio" method="POST">
           <div class="form-group">
           <input type="hidden" name="id" id="update_id">
 
@@ -127,18 +126,6 @@
             <input type="text" name="description_update" id="description_update" class="form-control" required>
           </div>
 
-
-          <div class="form-group">
-            <label for="">Consome</label>
-            <select name="consome_update" id="consome_update" class="form-control">
-            	<option disabled value="" selected> </option>
-            	<option value="si">SI</option>
-            	<option value="no">NO</option>
-            </select>
-            <!-- <input type="text" name="consome" id="consome"> -->
-          </div>
-
-
           <div class="form-group">
             <label for="">Pagado</label>
             <select name="paid_update" id="paid_update"class="form-control" required>
@@ -163,16 +150,19 @@
 		<table class="table table-bordered table-condensed table-striped">
 			<thead>
 				<tr>
+					<th>Id</th>
 					<th>Concepto</th>
 					<th>Cantidad</th>
 					<th>Precio</th>
 					<th>Importe</th>
+					<th class="noPrint">Acciones</th>
 				</tr>
 			</thead>
 			<tbody>
 				<?php 
 				foreach ($prod as $product_item): if ($product_item['visible'] === 'si') {?>
 					<tr>
+						<td><?php echo $product_item['id']; ?></td>
 						<td><?php echo $product_item['name']; ?></td>
 						<td class="text-right"><?php $numItem = 0; 
 						foreach ($order as $order_item): 
@@ -182,15 +172,18 @@
 						endforeach; 
 						echo $numItem; ?></td>
 						<td class="text-right"><?php echo '$'.$product_item['number']; ?></td>
-						<td class="text-right"><?php echo number_format($numItem * $product_item['number']); ?></td>
+						<td class="text-right"><?php echo number_format($numItem * $product_item['number']); ?>
+						<td>
+						<button type="button" class="btn btn-warning btnprecio" data-toggle="modal" data-target="#precio_nuevo">
+								Nuevo Precio
+						</button> 	
+						</td>
+
+						
 					</tr>
 				<?php } endforeach ?>
-				<tr>
-					<td>Consomes</td>
-					<td class="text-right"><?php echo $numConsomes; ?></td>
-					<td class="text-right"><?php echo '$'.$precioConsome; ?></td>
-					<td class="text-right"> <?php echo number_format($numConsomes *  $precioConsome); ?></td>
-				</tr>
+
+					
 			</tbody>
 			<tfoot>
 				<tr>
@@ -211,6 +204,40 @@
 			</tr>
 		</tfoot>
 	</table>
+				<!-- Modal cambio de precio  -->
+		<div class="modal fade" id="precio_nuevo" tabindex="-1" aria-labelledby="precio_nuevo" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="precio_nuevo">Editar Precio</h5>
+        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+      </div>
+    <div class="modal-body">
+
+        		<!-- formulario cambio de precio -->
+
+        <form action=" " id="" method="POST">
+          <div class="form-group">
+          <input type="hidden" name="id" id="precio_id">
+
+            <label for="">Nombre del Producto</label>
+            <input readonly type="text" name="name_precio" id="name_precio" class="form-control">
+          </div>
+
+        <div class="form-group">
+            <label for="">Precio</label>
+            <input type="text" name="number_precio" id="number_precio" class="form-control" required>
+        </div>
+
+        <div class="modal-footer">
+        	<button type="Close" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+        	<button type="submit" class="btn btn-success">Guardar Modificacion</button>
+      	</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
 	<div class="col col-lg-8">
 		<a class="btn btn-danger noPrint" href="<?php echo site_url('delete_all'); ?>">
 			Borrar todo
@@ -242,6 +269,24 @@ $('.cambiarbtn').on('click', function(){
 	$('#formulario_editar').attr("action",'Welcome/save_update/'+datos[0]);
 
 });
+
+
+	$('.btnprecio').on('click', function(){
+		$tr=$(this).closest('tr');
+		var datos=$tr.children("td").map(function(){
+			return $(this).text();
+
+		});
+
+		$('#precio_id').val(datos[0])
+		$('#name_precio').val(datos[1]);
+		$('#number_precio').val(datos[3]);
+
+
+
+
+	});
+
 
 
 </script>

@@ -42,7 +42,7 @@ class Orders_model extends CI_Model {
 
                 'description' => $this->input->post('description'),
 
-                'consome' => $this->input->post('consome'),
+/*                'consome' => $this->input->post('consome'),*/
 
                 'paid_out' => $this->input->post('paid'),
 
@@ -110,7 +110,7 @@ class Orders_model extends CI_Model {
 
                 'description' => $this->input->post('description_update'),
 
-                'consome' => $this->input->post('consome_update'),
+/*                'consome' => $this->input->post('consome_update'),*/
 
                 'paid_out' => $this->input->post('paid_update'),
 
