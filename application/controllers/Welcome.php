@@ -122,7 +122,7 @@ class Welcome extends CI_Controller {
 	public function save_product($id)
 	{
 		$this->orders_model->save_update_product($id);
-		redirect('welcome/product');
+		redirect('welcome');
 	}
 
 	public function delete_order($id)

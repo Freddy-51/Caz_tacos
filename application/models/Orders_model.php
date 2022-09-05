@@ -58,7 +58,7 @@ class Orders_model extends CI_Model {
 
         $data = array(
 
-                'name' => $this->input->post('name'),
+                'name' => $this->input->post('name_'),
 
                 'number' => $this->input->post('number'),
 
@@ -127,11 +127,11 @@ class Orders_model extends CI_Model {
 
         $data = array(
 
-                'name' => $this->input->post('name'),
+                'name' => $this->input->post('name_precio'),
 
-                'number' => $this->input->post('number'),
+                'number' => $this->input->post('number_precio'),
 
-                'descripcion' => $this->input->post('description'),
+                'descripcion' => $this->input->post('description_precio'),
 
                 'visible' => 'si',
 

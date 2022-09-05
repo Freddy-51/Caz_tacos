@@ -28,7 +28,7 @@
         <div class="row justify-content-center">
             <div class="col-12">
                 <label for="description" class="form-label">Notas</label>
-                <input type="text" class="form-control" name="description" id="description" required>
+                <input type="text" class="form-control" name="description" id="description" autocomplete="off" required>
             </div>
         </div>
 

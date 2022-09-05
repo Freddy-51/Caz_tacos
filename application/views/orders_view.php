@@ -12,7 +12,7 @@
 <div class="container">
 	<div class="row justify-content-center">
 		<div class="col col-lg-11">
-			<h1>Resumen de Pedido </h1>
+			<h1>Resumen de Pedido</h1>
 			<table class="table">
 				<thead>
 					<tr>
@@ -75,10 +75,10 @@
 						</td>
 						<td></td>
 					</tr>
-					<!-- <?php 
-					$numConsomes +=  $order_item['consome'] == 'si' ? 1 : 0;
+					 <?php 
+					$numConsomes +=  $order_item['consome'] == 'si' ?  : 0;
 					$i++;
-				endforeach; ?> -->
+				endforeach; ?> 
 			</tbody>
 		</table>
 	</div>
@@ -92,9 +92,9 @@
         <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <!-- formulario -->
+        <!-- formulario editar-->
 
-        <form action=" " id="formulario_precio" method="POST">
+        <form action=" " id="formulario_editar" method="POST">
           <div class="form-group">
           <input type="hidden" name="id" id="update_id">
 
@@ -123,7 +123,7 @@
 
           <div class="form-group">
             <label for="">Notas</label>
-            <input type="text" name="description_update" id="description_update" class="form-control" required>
+            <input type="text" name="description_update" id="description_update" class="form-control" autocomplete="off"required >
           </div>
 
           <div class="form-group">
@@ -189,6 +189,7 @@
 				<tr>
 					<td></td>
 					<td></td>
+					<td></td>
 					<td><b>Total:</b></td>
 					<td class="text-right"><?php $totalG = 0;
 					foreach ($order as $order_item):
@@ -199,7 +200,7 @@
 							}
 						endforeach;	
 					endforeach;
-					echo $totalG + ($numConsomes *  $precioConsome);
+					echo $totalG 
 				?></td>
 			</tr>
 		</tfoot>
@@ -216,7 +217,7 @@
 
         		<!-- formulario cambio de precio -->
 
-        <form action=" " id="" method="POST">
+        <form action=" " id="formulario_precio" method="POST">
           <div class="form-group">
           <input type="hidden" name="id" id="precio_id">
 
@@ -226,7 +227,12 @@
 
         <div class="form-group">
             <label for="">Precio</label>
-            <input type="text" name="number_precio" id="number_precio" class="form-control" required>
+            <input type="number" name="number_precio" id="number_precio" class="form-control" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+        	<label for="">Descripcion</label>
+        	<input type="text" name="description_precio" id="description_precio" class="form-control" autocomplete="off">
         </div>
 
         <div class="modal-footer">
@@ -282,8 +288,7 @@ $('.cambiarbtn').on('click', function(){
 		$('#name_precio').val(datos[1]);
 		$('#number_precio').val(datos[3]);
 
-
-
+	$('#formulario_precio').attr("action",'Welcome/save_product/'+datos[0]);
 
 	});
 
