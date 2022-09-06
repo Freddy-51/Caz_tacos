@@ -10,7 +10,8 @@ class Welcome extends CI_Controller {
         $this->load->helper('url_helper');
 		$this->load->helper('form');
 		$this->load->library('form_validation');
-
+		$this->load->model('rol_model');
+		
     }
 
 	public function index()
@@ -22,13 +23,12 @@ class Welcome extends CI_Controller {
 			$data['prod'][$p['id']] = $p;
 		}
 
-
-	
 		$this->load->view('templates/header');
 		$this->load->view('order_form',$data);
 		$this->load->view('orders_view',$data);
 		$this->load->view('templates/footer',$data);
 	}
+
 
 	public function tacos()
 	{
@@ -54,6 +54,15 @@ class Welcome extends CI_Controller {
 		$this->load->view('templates/footer');
 	}
 
+	public function rol() 
+	{
+		$data['re'] = $this->rol_model->get_roles();
+		$this->load->view('templates/header');
+		$this->load->view('rol_form',$data);
+		$this->load->view('templates/footer');
+	}
+
+
 	public function add_product()
 	{
 		$this->form_validation->set_rules('name', 'name', 'required');
@@ -66,6 +75,26 @@ class Welcome extends CI_Controller {
 			$this->orders_model->save_product();
 			redirect();
 		}
+	}
+
+	public function add_rol()
+	{
+		$this->form_validation->set_rules('name', 'name', 'required');
+
+		if($this->form_validation->run() === FALSE){
+			echo "salio algo mal";
+		}
+		else
+		{
+			$this->rol_model->save_rol();
+			redirect('welcome/rol');
+		}
+	}
+
+	public function test()
+	{
+		var_dump($this->rol_model->ultimo_viernes());
+		
 	}
 
 	public function create()
@@ -107,13 +136,21 @@ class Welcome extends CI_Controller {
 		$this->load->view('templates/footer');
 	}
 
+	public function updateRo($id){
+		$data['re'] = $this->rol_model->update_rol($id);
+		$this->load->view('templates/header');
+		$this->load->view('edit_rol', $data);
+		$this->load->view('templates/footer');
+	}
+
 	public function updateVisible($id) 
 	{
 		$this->orders_model->save_update_visible($id);
 		redirect();
 	}
 
-	public function save_update($id){ 
+	public function save_update($id)
+	{ 
         $this->orders_model->save_update($id);
 		$data['order'] = $this->orders_model->get_orders();
 		redirect('welcome');
@@ -125,11 +162,25 @@ class Welcome extends CI_Controller {
 		redirect('welcome/product');
 	}
 
+	public function save_rol($id)
+	{
+		$this->rol_model->save_update_rol($id);
+		redirect('welcome/rol');
+	}
+
+
 	public function delete_order($id)
 	{
 		$this->orders_model->delete_order($id);
 		$data['order'] = $this->orders_model->get_orders();
         redirect('welcome');
+	}
+
+	public function delete_rol($id)
+	{
+		$this->rol_model->delete_rol($id);
+		$data['re'] = $this->rol_model->get_roles();
+        redirect('welcome/rol');
 	}
 /*
 	public function delete_product($id)
