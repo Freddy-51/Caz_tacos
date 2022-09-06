@@ -45,12 +45,12 @@
                 <label for="description" class="form-label">Descripcion</label>
                 <input type="text" class="form-control" name="description" id="description" required>
             </div>       
-        <div class="row justify-content-center">
-            <div class="col-1">
-                <br>
-                <button type="submit" class="btn btn-success" name="submit">Guardar</button>
+            <div class="row justify-content-center">
+                <div class="col-1">
+                    <br>
+                    <button type="submit" class="btn btn-success" name="submit">Guardar</button>
+                </div>
             </div>
         </div>
-    </div>
 <?= form_close() ?>
 <br>

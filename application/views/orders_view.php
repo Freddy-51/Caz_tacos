@@ -42,12 +42,15 @@
 							
 							<td class="noPrint"><?php 
 							$total = 0;
+
+							
 							foreach ($prod as $product_item):
 								if(strtolower($order_item['product']) === strtolower($product_item['name']))
 								{
 									$total = $order_item['number'] * $product_item['number'];
 								}	
 							endforeach;
+
 							echo $total + ($order_item['consome'] == 'si' ? 6 : 0);
 						?></td>
 						<td class="noPrint paid"><?php echo $order_item['paid_out']; ?></td>
