@@ -1,16 +1,15 @@
 
 <br><br><br>
-<?php echo validation_errors(); ?> 
-
-<?php foreach ($order as $order_item): ?>
-    <?php echo form_open('save_update/'.$order_item['id']) ?>
+<?php echo validation_errors(); ?>
+ <?php foreach ($order as $order_item): ?>
+<?php echo form_open('save_update/'.$order_item['id'])?> 
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-6">
                 <label for="name" class="form-label">Nombre</label>
                 <input type="text" class="form-control" name="name" id="name" value="<?php echo $order_item['name']; ?>" required> 
             </div>
-            <div class="col-2">
+            <div class="col-">
                 <label for="number" class="form-label">Producto</label>
                 <select name="product" class="form-selectec" id="product" required>
                     <option disabled value="" selected></option>
@@ -52,6 +51,6 @@
             </div>
         </div>
     </div>
-<?= form_close() ?>
+ <?= form_close() ?>
 <?php endforeach; ?>
 <br>

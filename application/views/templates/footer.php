@@ -6,13 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-wEmeIV1mKuiNpC+IOBjI7aAzPcEZeedi5yW5f2yOq55WWLwNGmvvx4Um1vskeMj0" crossorigin="anonymous">
+
+    
     <title>Solicitud de tacos</title>
 </head>
 <body>
     <footer>
         <br>
         <div class="col-1 container-fluid">
-            <span class="navbar-brand mb-0 h1">&reg; Cruz Azul <em>&copy; <?php echo date("Y") ?></em></span>
+            <span class="navbar-brand mb-0 h1">&reg; Equipo de Desarrollo Azul <em>&copy; <?php echo date("Y") ?></em></span>
         </div>
     </footer>
     
