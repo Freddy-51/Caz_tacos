@@ -22,6 +22,18 @@ class Productos_model extends CI_Model {
     $this->db->insert('products', $data);
   }
 
+  public function get_product($id){
+    $query = $this->db->get_where('products', array('id' => $id));
+    return $query->row_array();
+  }
+
+  public function save_update_visible($id, $visible = 'sí'){
+    $data = array(
+      'visible' => $visible,
+    );
+    return $this->db->update('products', $data, array('id' => $id));
+  }
+
 }
 
 /* End of file Productos_model.php */

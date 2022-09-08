@@ -80,12 +80,7 @@ class Orders_model extends CI_Model {
 	
 	}
 
-	public function update_product($id)
-	{
-		$query = $this->db->get_where('products', array('id' => $id));
-
-		return $query->result_array();
-	}
+	
 
 	public function update_visible($id)
 	{
@@ -123,14 +118,7 @@ class Orders_model extends CI_Model {
 
 	
 
-	public function save_update_visible($id)
-	{
-		$visible = 'no';
-		$data = array(
-			'visible' => $visible,
-		);
-		return $this->db->update('products', $data, array('id' => $id));
-	}
+	
 
 	public function delete_order($id)
 	{

@@ -9,7 +9,7 @@ class Productos extends CI_Controller {
 	}
 
 	public function index(){
-		$data['order'] = $this->pro_md->get_products();
+		$data['productos'] = $this->pro_md->get_products();
 		$this->load->view('templates/header');
 		$this->load->view('product_form',$data);
 		$this->load->view('templates/footer');
@@ -17,6 +17,18 @@ class Productos extends CI_Controller {
 
 	public function save_producto($id = 0){
 		$this->pro_md->save_update_product($id);
+		redirect('productos');
+	}
+
+	public function update_product($id){
+		$data['producto']= $this->pro_md->get_product($id);
+		$this->load->view('templates/header');
+		$this->load->view('edit_products', $data);
+		$this->load->view('templates/footer');
+	}
+
+	public function update_visible($id, $visible){
+		$this->pro_md->save_update_visible($id, $visible);
 		redirect('productos');
 	}
 
