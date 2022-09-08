@@ -50,5 +50,6 @@ Thumbs.db
 
 application/logs/
 application/session/
+application/config/config.php
 application/config/database.php
-application/config/database.php
+
