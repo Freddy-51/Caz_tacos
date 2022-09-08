@@ -46,8 +46,7 @@ class Welcome extends CI_Controller {
 		$this->load->view('templates/footer');
 	}
 
-	public function product()
-	{
+	public function product(){
 		$data['order'] = $this->orders_model->get_products();
 		$this->load->view('templates/header');
 		$this->load->view('product_form',$data);
@@ -156,11 +155,7 @@ class Welcome extends CI_Controller {
 		redirect('welcome');
 	}
 
-	public function save_product($id)
-	{
-		$this->orders_model->save_update_product($id);
-		redirect('welcome');
-	}
+	
 
 	public function save_rol($id)
 	{
