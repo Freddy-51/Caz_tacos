@@ -50,6 +50,6 @@ Thumbs.db
 
 application/logs/
 application/session/
-application/config/config.php
-application/config/database.php
 
+
+tacos.code-workspace

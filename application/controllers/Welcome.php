@@ -18,11 +18,7 @@ class Welcome extends CI_Controller {
 	{
 		$data=[];
 		$data['order'] = $this->orders_model->get_orders();
-		$prod = $this->orders_model->get_products();
-		foreach ($prod as $p) {
-			$data['prod'][$p['id']] = $p;
-		}
-
+		$data['prod'] = $this->orders_model->get_products();
 		$this->load->view('templates/header');
 		$this->load->view('order_form',$data);
 		$this->load->view('orders_view',$data);
