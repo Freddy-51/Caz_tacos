@@ -25,7 +25,7 @@
                     <strong><?php echo $total; ?></strong> registros
                 </div>
 
-                    <a href="<?php echo site_url('productos/descargar_catalogo'); ?>"
+                    <a href="<?php echo site_url('welcome/descargar_rol'); ?>"
                     class="btn d-flex justify-content-center align-items-center"
                     style="background:#418CAF;
                             color:white;
@@ -34,7 +34,7 @@
                             font-size:16px;
                             box-shadow:0 3px 7px rgba(0,0,0,.70);">
                         <i class="bi bi-file-earmark-pdf-fill me-2"></i>
-                        Descargar catálogo
+                        Descargar Rol
                     </a>
                 </div>
             

@@ -7,8 +7,12 @@ class Rol_model extends CI_Model {
     }
     //Funcion para la paginacion, donde nos permite contar cuantos registros tiene la tabla en productos
     public function get_total_roles(){
-    return $this->db->count_all('rol');
-  }
+        return $this->db->count_all('rol');
+    }
+    public function get_roles(){
+        $query = $this->db->get('rol');
+        return $query->result_array();
+    }
 
     public function get_roles_page($limit, $offset){
         $query = $this->db->get('rol', $limit, $offset);
