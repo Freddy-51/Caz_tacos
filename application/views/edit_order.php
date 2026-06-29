@@ -47,7 +47,14 @@
         <div class="row justify-content-center">
             <div class="col-1">
                 <br>
-                <button type="submit" class="btn btn-success" name="submit">Guardar</button>
+                <button 
+                    type="submit" 
+                    class="btn btn-success" 
+                    name="submit"
+                    style="width:120px; height: 50px; font-size:17px; box-shadow: 0 3px 7px rgba(0,0,0,.50);">
+                    <i class="bi bi-save-fill" style="font-size: 14px;"></i>
+                    Guardar
+                </button>
             </div>
         </div>
     </div>

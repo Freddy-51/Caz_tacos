@@ -521,3 +521,13 @@ $config['rewrite_short_tags'] = FALSE;
 | Array:		array('10.0.1.200', '192.168.5.0/24')
 */
 $config['proxy_ips'] = '';
+
+
+/* Configuracion para los flashdata*/
+$config['sess_driver'];
+$config['sess_cookie_name'];
+$config['sess_expiration'];
+$config['sess_save_path'];
+$config['sess_match_ip'];
+$config['sess_time_to_update'];
+$config['sess_regenerate_destroy'];

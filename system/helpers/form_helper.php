@@ -63,6 +63,7 @@ if ( ! function_exists('form_open'))
 	 */
 	function form_open($action = '', $attributes = array(), $hidden = array())
 	{
+
 		$CI =& get_instance();
 
 		// If no action is provided then set to the current url
@@ -81,13 +82,14 @@ if ( ! function_exists('form_open'))
 		if (stripos($attributes, 'method=') === FALSE)
 		{
 			$attributes .= ' method="post"';
+			
 		}
 
 		if (stripos($attributes, 'accept-charset=') === FALSE)
 		{
 			$attributes .= ' accept-charset="'.strtolower(config_item('charset')).'"';
 		}
-
+		
 		$form = '<form action="'.$action.'"'.$attributes.">\n";
 
 		if (is_array($hidden))
@@ -96,6 +98,7 @@ if ( ! function_exists('form_open'))
 			{
 				$form .= '<input type="hidden" name="'.$name.'" value="'.html_escape($value).'" />'."\n";
 			}
+
 		}
 
 		// Add CSRF field if enabled, but leave it out for GET requests and requests to external websites
@@ -132,7 +135,7 @@ if ( ! function_exists('form_open'))
 				"\n"
 			);
 		}
-
+		
 		return $form;
 	}
 }

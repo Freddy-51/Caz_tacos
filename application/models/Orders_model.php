@@ -7,17 +7,13 @@ class Orders_model extends CI_Model {
 		$this->load->database();
 	}
 
-	public function get_orders()
-	{
+	public function get_orders(){
 		$query = $this->db->get('tacos');
-
 		return $query->result_array();
 	}
 
-	public function getOrders()
-	{
+	public function getOrders(){
 		$query = $this->db->get('tacos');
-
 		return $query->result_array();
 	}
 

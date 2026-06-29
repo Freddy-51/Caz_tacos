@@ -8,13 +8,17 @@
 		text-align: right;	
 	}	
 </style>
-
+<br>
 <div class="container">
 	<div class="row justify-content-center">
-		<div class="col col-lg-11">
-			<h1>Resumen de Pedido</h1>
-			<table class="table">
-				<thead>
+		<div class="col col-lg-9">
+			<br><br>
+			<h2 style="color:black; font-weight:600;">
+				<i class="bi bi-receipt"></i>
+				Resumen de Pedido
+			</h2>
+			<table class="table table-striped">
+						<thead style="background:#3A6498; color:white;">
 					<tr>
 						<th>id</th>
 						<th scope="col">Nombre</th>
@@ -53,44 +57,81 @@
 
 							echo $total + ($order_item['consome'] == 'si' ? 6 : 0);
 						?></td>
+						
 						<td class="noPrint paid"><?php echo $order_item['paid_out']; ?></td>
 						<td class="noPrint"><?php echo $order_item['fecha_registro']; ?></td>
 						<td class="noPrint">
+								
 
-							<!-- <a href="<?php echo site_url('update_order/'.$order_item['id']); ?>" class="btn btn-warning">
-								Modificar  -->
-							<!-- <a href="#" class="btn btn-warning">
-								Modificar -->
-								<button type="button" class="btn btn-warning cambiarbtn" data-toggle="modal" data-target="#editar">
-									Cambiar Orden
-								</button> 
-								<!-- Button trigger modal -->
-								<!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editar">
-								  Modificar
-								</button> -->
+								<div style="display:flex; gap:10px;">
+									<button type="button"
+										class="btn btn-warning cambiarbtn",
+										style="width:130px; height:45px; font-size:15px; box-shadow: 0 3px 7px rgba(0,0,0,.50);" 
+										data-toggle="modal" 
+										data-target="#editar">
+										Cambiar Orden
+									</button> 
 
-								<!-- <button class="btn-warning cambiar">Modificar</button> -->
-							</a>
-
-							<a href="<?php echo site_url('delete_order/'.$order_item['id']); ?>" class="btn btn-danger">
-								Eliminar
-							</a>
+									<a href="#" 
+										class="btn btn-danger", 
+										style="width:130px; height: 45px; font-size:15px; box-shadow: 0 3px 7px rgba(0,0,0,.50);"
+										onclick="confirmarEliminar('<?php echo site_url('delete_order/'.$order_item['id']); ?>')">
+										<i class="bi bi-trash-fill" style="font-size:14px"></i>
+										Eliminar
+									</a>
+								</div>
 						</td>
-						<td></td>
 					</tr>
 					<?php 
-					$numConsomes +=  $order_item['consome'] == 'si' ?  : 0;
-					$i++;
-				endforeach; ?> 
+			$numConsomes +=  $order_item['consome'] == 'si' ?  : 0;
+			$i++;
+			endforeach;
+			?>
+			
+
+			<tr>
+    <td colspan="9" class="text-center">
+			<strong>Acciones Generales</strong>
+
+			<div class="d-flex justify-content-center mt-2 mb-2" style="gap:20px;">
+
+					<a href="<?php echo site_url('welcome/descargar_ordenes'); ?>"
+						class="btn d-flex justify-content-center align-items-center"
+						style="background:#418CAF;
+										color:white;
+										width:200px;
+										height:50px;
+										font-size:16px;
+										box-shadow:0 3px 7px rgba(0,0,0,.70);">
+							<i class="bi bi-file-earmark-pdf-fill" style="margin-right:8px;"></i>
+							Descargar órdenes
+					</a>
+
+					<a href="#"
+						class="btn btn-dark d-flex justify-content-center align-items-center noPrint"
+						style="width:160px;
+										height:50px;
+										font-size:16px;
+										box-shadow:0 3px 7px rgba(0,0,0,.50);"
+						onclick="confirmarBorrarTodo('<?php echo site_url('delete_all'); ?>')">
+							<i class="bi bi-trash3-fill" style="margin-right:8px;"></i>
+							Borrar todo
+					</a>
+
+			</div>
+	</td>
+</tr>
+
 			</tbody>
-		</table>
+			</table>
 	</div>
+
 
 	<!-- Modal Editar-->
 	<div class="modal fade" id="editar" tabindex="-1" aria-labelledby="editar" aria-hidden="true">
 		<div class="modal-dialog">
 			<div class="modal-content">
-				<div class="modal-header">
+				<div class="modal-header" style="background:#2B7A9B; color:white;">
 					<h5 class="modal-title" id="editar">Editar orden</h5>
 					<button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
 				</div>
@@ -114,6 +155,7 @@
 									if ($product['visible'] === 'si') {?>
 										<option value="<?php echo $product['name']; ?>"><?php echo $product['name']; ?></option> 
 									<?php } endforeach ?>
+									
 								</select>
 							</div>
 
@@ -139,8 +181,22 @@
 								<!-- <input type="text" name="paid" id="paid"> -->
 							</div>
 							<div class="modal-footer">
-								<button type="Close" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
-								<button type="submit" class="btn btn-success">Guardar Orden</button>
+								<button 
+									type="Close" 
+									class="btn btn-danger" 
+									data-dismiss="modal"
+									style="width:143px; height: 50px; font-size:17px; box-shadow: 0 3px 7px rgba(0,0,0,.50);">
+                    <i class="bi bi-box-arrow-right"></i> 
+                    Cerrar
+								</button>
+								
+								<button 
+									type="submit" 
+									class="btn btn-success"
+									style="width:270px; height: 50px; font-size:17px; box-shadow: 0 3px 7px rgba(0,0,0,.50);">
+                    <i class="bi bi-save-fill" style="font-size: 14px;"></i>
+                    Guardar Orden
+								</button>
 							</div>
 						</form>
 					</div>
@@ -149,70 +205,100 @@
 		</div>
 		<br>
 		<br>
-		<div class="col col-lg-4">
-			<table class="table table-bordered table-condensed table-striped">
-				<thead>
-					<tr>
-						<th>Id</th>
-						<th>Concepto</th>
-						<th>Cantidad</th>
-						<th>Precio</th>
-						<th>Importe</th>
-						<th class="noPrint">Acciones</th>
-					</tr>
-				</thead>
-				<tbody>
-					<?php 
-					foreach ($prod as $product_item): if ($product_item['visible'] === 'si') {?>
-						<tr>
-							<td><?php echo $product_item['id']; ?></td>
-							<td><?php echo $product_item['name']; ?></td>
-							<td class="text-right"><?php $numItem = 0; 
-							foreach ($order as $order_item): 
-								if($product_item['name'] === $order_item['product']){
-									$numItem += $order_item['number'];
-								} 
-							endforeach; 
-							echo $numItem; ?></td>
-							<td class="text-right"><?php echo '$'.$product_item['number']; ?></td>
-							<td class="text-right"><?php echo number_format($numItem * $product_item['number']); ?>
-							<td>
-								<button type="button" class="btn btn-warning btnprecio" data-toggle="modal" data-target="#precio_nuevo">
-									Nuevo Precio
-								</button> 	
-							</td>
 
 
-						</tr>
-					<?php } endforeach ?>
 
-					
-				</tbody>
-				<tfoot>
-					<tr>
-						<td></td>
-						<td></td>
-						<td></td>
-						<td><b>Total:</b></td>
-						<td class="text-right"><?php $totalG = 0;
-						foreach ($order as $order_item):
-							foreach ($prod as $product_item):
-								if($product_item['name'] === $order_item['product'])
-								{
-									$totalG += ($product_item['number']*$order_item['number']);
-								}
-							endforeach;	
-						endforeach;
-						echo $totalG 
-					?></td>
-				</tr>
-			</tfoot>
-		</table>
+
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col col-lg-7">
+					<table class="table table-striped">
+						<thead style="background:#3A6498; color:white;">
+							<tr>
+								<th>Id</th>
+								<th>Concepto</th>
+								<th>Cantidad</th>
+								<th>Precio</th>
+								<th>Importe</th>
+								<th class="noPrint">Acciones</th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php 
+							foreach ($prod as $product_item): if ($product_item['visible'] === 'si') {?>
+								<tr>
+									<td><?php echo $product_item['id']; ?></td>
+									<td><?php echo $product_item['name']; ?></td>
+									<td class="text-right"><?php $numItem = 0; 
+									foreach ($order as $order_item): 
+										if($product_item['name'] === $order_item['product']){
+											$numItem += $order_item['number'];
+										} 
+									endforeach; 
+									echo $numItem; ?></td>
+									<td class="text-right"><?php echo '$'.$product_item['number']; ?></td>
+									<td class="text-right"><?php echo number_format($numItem * $product_item['number']); ?>
+									<td class="text-center">
+									<button
+										type="button"
+										class="btn btn-warning btnprecio"
+										data-toggle="modal"
+										data-target="#precio_nuevo"
+
+										data-id="<?php echo $product_item['id']; ?>"
+										data-name="<?php echo $product_item['name']; ?>"
+										data-number="<?php echo $product_item['number']; ?>"
+										data-description="<?php echo $product_item['descripcion']; ?>"
+
+										style="width:130px; height:45px; font-size:15px; box-shadow:0 3px 7px rgba(0,0,0,.50);">
+										Nuevo Precio
+								</button>	
+									</td>
+									
+
+								</tr>
+							<?php } endforeach ?>
+						</tbody>
+						<tfoot>
+							<tr>
+								<td colspan="1" class="text-center">
+									<a href="<?php echo site_url('productos/descargar_menu'); ?>"
+										class="btn d-flex justify-content-center align-items-center"
+										style= "background:#418CAF; color:white;
+										width:200px;
+										height:45px;
+										font-size:16px;
+										box-shadow:0 3px 7px rgba(0,0,0,0.70);">
+										<i class="bi bi-file-earmark-pdf-fill"></i>
+										Descargar menu
+									</a>
+								</td>
+								<td></td>
+								<td></td>
+								<td><b>Total:</b></td>
+								<td class="text-right"><?php $totalG = 0;
+									foreach ($order as $order_item):
+									foreach ($prod as $product_item):
+										if($product_item['name'] === $order_item['product'])
+										{
+											$totalG += ($product_item['number']*$order_item['number']);
+										}
+									endforeach;	
+									endforeach;
+									echo $totalG 
+								?></td>
+							</tr>
+						</tfoot>
+					</table>
+				</div>
+			</div>
+		</div>
+
 		<!-- Modal cambio de precio  -->
 		<div class="modal fade" id="precio_nuevo" tabindex="-1" aria-labelledby="precio_nuevo" aria-hidden="true">
 			<div class="modal-dialog">
 				<div class="modal-content">
-					<div class="modal-header">
+					<div class="modal-header" style="background:#2B7A9B; color:white;">
 						<h5 class="modal-title" id="precio_nuevo">Editar Precio</h5>
 						<button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
 					</div>
@@ -223,11 +309,6 @@
 					</div>
 				</div>
 			</div>
-		</div>
-		<div class="col col-lg-8">
-			<a class="btn btn-danger noPrint" href="<?php echo site_url('delete_all'); ?>">
-				Borrar todo
-			</a>
 		</div>
 	</div>
 </div>
@@ -252,23 +333,104 @@
 		$('#paid_update').val(datos[6]);
 
 
-		$('#formulario_editar').attr("action",'Welcome/save_update/'+datos[0]);
+		$('#formulario_editar').attr("action",'save_update/'+datos[0]);
 
 	});
 
 
-	$('.btnprecio').on('click', function(){
-		$tr=$(this).closest('tr');
-		var datos=$tr.children("td").map(function(){
-			return $(this).text();
-		});
-		
-		$('#precio_id').val(datos[0])
-		$('#name_precio').val(datos[1]);
-		$('#number_precio').val(datos[3]);
-		$('#formulario_precio').attr("action",'Productos/save_producto/'+datos[0]);
-	});
+$('.btnprecio').on('click', function(){
+
+    $('#precio_id').val($(this).data('id'));
+    $('#name_precio').val($(this).data('name'));
+    $('#number_precio').val($(this).data('number'));
+    $('#description_precio').val($(this).data('description'));
+
+    $('#formulario_precio').attr(
+        "action",
+        "<?php echo site_url('productos/save_price/'); ?>" + $(this).data('id')
+    );
+
+});
 
 
 
 </script>
+<script>
+function confirmarBorrarTodo(url){
+    Swal.fire({
+        title: "¿Estás seguro?",
+        text: "Se eliminarán todas las órdenes.",
+        icon: "error",
+        showCancelButton: true,
+        confirmButtonText: "Sí, borrar todo",
+        cancelButtonText: "Cancelar"
+    }).then((result) => {
+
+        if(result.isConfirmed){
+
+            Swal.fire({
+                title: "¡Eliminado!",
+                text: "Todas las órdenes fueron eliminadas.",
+                icon: "success"
+            }).then(() => {
+                window.location.href = url;
+            });
+        }
+    });
+}
+</script>
+<script>
+
+function confirmarEliminar(url){
+    Swal.fire({
+        title: "¿Estás seguro?",
+        text: "Se eliminará está orden",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        confirmButtonText: "Sí, eliminar",
+        cancelButtonColor: "#d33",
+        cancelButtonText: "Cancelar"
+    }).then((result) => {
+
+        if(result.isConfirmed){
+
+            Swal.fire({
+                title: "¡Eliminado!",
+                text: "Se eliminó correctamentela orden",
+                icon: "success"
+            }).then(() => {
+
+                window.location.href = url;
+
+            });
+
+        }
+
+    });
+}
+</script>
+
+<?php
+$toast = $this->session->flashdata('toast');
+$this->session->unset_userdata('toast');
+
+if($toast):
+?>
+<script>
+Swal.mixin({
+    toast: true,
+    position: "top-end",
+    showConfirmButton: false,
+    timer: 2000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+        toast.onmouseenter = Swal.stopTimer;
+        toast.onmouseleave = Swal.resumeTimer;
+    }
+}).fire({
+    icon: "success",
+    title: "<?php echo $toast; ?>"
+});
+</script>
+<?php endif; ?>
